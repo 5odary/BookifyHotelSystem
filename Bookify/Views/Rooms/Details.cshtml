@@ -1,0 +1,44 @@
+@model Room
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<h1>Room Details</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>@Model.RoomType?.RName</h3>
+        <p><strong>Room Number:</strong> @Model.RoomNumber</p>
+        <p><strong>Floor:</strong> @Model.FloorNumber</p>
+        <p><strong>Price per Night:</strong> $@Model.RoomType?.Price.ToString("F2")</p>
+        <p><strong>Description:</strong> @Model.RoomType?.Description</p>
+        <p><strong>Status:</strong> @(Model.IsAvailable ? "Available" : "Occupied")</p>
+    </div>
+    <div class="col-md-6">
+        @if (Model.IsAvailable && User.Identity.IsAuthenticated)
+        {
+            <h4>Book This Room</h4>
+            <form method="get" asp-controller="Booking" asp-action="Create">
+                <input type="hidden" name="roomId" value="@Model.RoomId" />
+                <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-in Date</label>
+                    <input type="date" name="checkIn" id="checkIn" class="form-control" required min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-out Date</label>
+                    <input type="date" name="checkOut" id="checkOut" class="form-control" required min="@DateTime.Today.AddDays(2).ToString("yyyy-MM-dd")" />
+                </div>
+                <button type="submit" class="btn btn-primary">Proceed to Booking</button>
+            </form>
+        }
+        else if (!User.Identity.IsAuthenticated)
+        {
+            <div class="alert alert-warning">
+                <a href="/login%20&%20signup/Login.html">Please login</a> to book this room.
+            </div>
+        }
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Rooms</a>
+

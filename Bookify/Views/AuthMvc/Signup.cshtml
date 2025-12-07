@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Signup";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Bookify Hotel</title>
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="signup-body">
+    <div class="signup-container">
+        <div class="signup-body">
+            <div class="signup-form-area">
+                <div class="logo-area-signup">
+                    <i class="fas fa-mountain" style="font-size: 80px; color: #0d8366; margin-inline-end: 10px;"></i>
+                    <span class="logo-text-signup">Fixyland</span>
+                </div>
+
+                <form class="signup-form" id="signupForm">
+                    <div>
+                        <p class="Signup-title">Signup</p>
+                        <p class="Signup-subtitle">Create your account to get started</p>
+                    </div>
+
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
+
+                    <div class="input-firstname-signup">
+                        <label for="f-name">First Name</label>
+                        <input type="text" id="f-name" placeholder="Enter your first name" required>
+                    </div>
+
+                    <div class="input-lastname-signup">
+                        <label for="l-name">Last Name</label>
+                        <input type="text" id="l-name" placeholder="Enter your last name" required>
+                    </div>
+
+                    <div class="input-email-signup">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="username@gmail.com" required>
+                    </div>
+                    
+                    <div class="input-phone-signup">
+                        <label for="phone">phone Number</label>
+                        <input type="tel" id="phone" placeholder="+20 ***********" required>
+                    </div>
+
+                    <div class="input-pass-signup">
+                        <label for="password">password</label>
+                        <input type="password" id="password" placeholder="Enter Password" required minlength="6">
+                    </div>
+
+                    <div class="input-confirm-pass">
+                        <label for="confirm-pass">Confirm Password</label>
+                        <input type="password" id="confirm-pass" placeholder="Enter Password Again" required>
+                    </div>
+                    
+                    <div class="options-row-signup">
+                        <div class="agree">
+                            <input type="checkbox" id="agree" name="agree" checked>
+                            <label for="agree">I agree to all <a href="@Url.Action("Privacy", "Home")">Terms</a> and <a href="@Url.Action("Privacy", "Home")">Privacy Policies</a></label>
+                        </div>
+
+                        <button type="submit" class="create-account-button" id="signupButton">
+                            <span id="signupButtonText">Create Account</span>
+                            <span id="signupButtonLoader" style="display: none;">Creating account...</span>
+                        </button>
+
+                        <div class="login-link">
+                            <span>Already have an account?</span>
+                            <a href="@Url.Action("Login", "AuthMvc")" class="login-text">Login</a>
+                        </div>
+
+                        <div class="or-separator">
+                            <span class="or-text">or signup with</span>
+                        </div>
+
+                        <div class="social-signup">
+                            <button type="button" class="social-btn facebook" title="Sign up with Facebook">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                                    <path d="M8.051 8.634H6.615V16H4.077V8.634H2.5V6.29h1.577V4.672c0-1.31.623-3.356 3.356-3.356l2.462.01v2.74h-1.79c-.293 0-.71.147-.71.778v1.446h2.5l-.293 2.344H8.051Z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="social-btn google" title="Sign up with Google">G</button>
+                            <button type="button" class="social-btn apple" title="Sign up with Apple">A</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="signup-image-area">
+            <img src="https://preview.redd.it/zlzad4xv7w481.png?width=840&format=png&auto=webp&s=cf11fbb93469c0a6002192407ade7bc090714b3a" alt="room" class="room-image-signup">
+        </div>
+    </div>
+
+    <script src="~/js/api-config.js" asp-append-version="true"></script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    <script src="~/js/social-auth.js" asp-append-version="true"></script>
+    <script src="~/js/signup.js" asp-append-version="true"></script>
+</body>
+</html>
+

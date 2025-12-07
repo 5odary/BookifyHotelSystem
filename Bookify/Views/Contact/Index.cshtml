@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<h1>Contact Us</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" name="name" id="name" class="form-control" required />
+            </div>
+            
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" name="email" id="email" class="form-control" required />
+            </div>
+            
+            <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea name="message" id="message" class="form-control" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <h3>Get In Touch</h3>
+        <p>Please feel free to contact our friendly staff with any inquiry.</p>
+        <p><strong>Email:</strong> info@bookify.com</p>
+        <p><strong>Phone:</strong> (+1) 987 654 3210</p>
+        <p><strong>Address:</strong> 123 Hotel Street, City, Country</p>
+    </div>
+</div>
+

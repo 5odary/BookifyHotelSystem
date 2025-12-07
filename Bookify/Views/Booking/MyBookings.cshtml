@@ -1,0 +1,53 @@
+@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.BookingId</td>
+                    <td>@booking.Room?.RoomType?.RName - @booking.Room?.RoomNumber</td>
+                    <td>@booking.CheckInDate.ToString("yyyy-MM-dd")</td>
+                    <td>@booking.CheckOutDate.ToString("yyyy-MM-dd")</td>
+                    <td>$@booking.TotalAmount.ToString("F2")</td>
+                    <td>@booking.Status</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@booking.BookingId" class="btn btn-sm btn-info">Details</a>
+                        @if (booking.Status == "PendingPayment" || booking.Status == "Pending")
+                        {
+                            <a asp-action="Checkout" asp-route-bookingId="@booking.BookingId" class="btn btn-sm btn-primary">Pay Now</a>
+                            <form asp-action="Cancel" asp-route-id="@booking.BookingId" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to cancel this booking?');">Cancel</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        You have no bookings yet. <a asp-controller="Rooms" asp-action="Index">Browse rooms</a> to make a booking.
+    </div>
+}
+

@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Shopping Cart";
+    Layout = "_Layout";
+}
+
+@section Scripts {
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+    <script>
+        // Add class to body for cart page styling
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('cart-page');
+        });
+    </script>
+}
+
+<div class="cart-main">
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+            <p id="cartSubtitle">0 rooms in your cart</p>
+        </div>
+
+        <div class="cart-content">
+            <div class="cart-items-section">
+                <div id="emptyCart" class="empty-cart" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>Your cart is empty</h2>
+                    <p>Add some rooms to your cart to get started!</p>
+                    <a asp-controller="Rooms" asp-action="Index" class="btn-continue-shopping">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+                <div id="cartItems" class="cart-items"></div>
+            </div>
+
+            <div class="cart-summary-section">
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%)</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <button id="checkoutBtn" class="btn-checkout" onclick="proceedToCheckout()">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </button>
+                    <a asp-controller="Rooms" asp-action="Index" class="btn-continue-shopping">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize cart when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof cart !== 'undefined') {
+            cart.renderCart();
+        }
+    });
+</script>
+

@@ -1,0 +1,45 @@
+@using Bookify.Core.DTOs.Booking
+@model CreateBookingDto
+@{
+    ViewData["Title"] = "Create Booking";
+    var room = ViewBag.Room as Room;
+}
+
+<h1>Create Booking</h1>
+
+@if (room != null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5>@room.RoomType?.RName</h5>
+            <p>Room Number: @room.RoomNumber | Floor: @room.FloorNumber</p>
+            <p>Price: $@room.RoomType?.Price.ToString("F2")/night</p>
+        </div>
+    </div>
+}
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    
+    <input type="hidden" asp-for="RoomId" />
+    
+    <div class="mb-3">
+        <label asp-for="CheckIn" class="form-label"></label>
+        <input asp-for="CheckIn" class="form-control" type="date" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="CheckIn" class="text-danger"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label asp-for="CheckOut" class="form-label"></label>
+        <input asp-for="CheckOut" class="form-control" type="date" min="@DateTime.Today.AddDays(2).ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="CheckOut" class="text-danger"></span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Create Booking</button>
+    <a asp-controller="Rooms" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

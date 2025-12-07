@@ -1,0 +1,48 @@
+@model Booking
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1>Checkout</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Booking Summary</h5>
+        <p><strong>Booking ID:</strong> @Model.BookingId</p>
+        <p><strong>Room:</strong> @Model.Room?.RoomType?.RName</p>
+        <p><strong>Check-in:</strong> @Model.CheckInDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>Check-out:</strong> @Model.CheckOutDate.ToString("yyyy-MM-dd")</p>
+        <p><strong>Total Amount:</strong> $@Model.TotalAmount.ToString("F2")</p>
+    </div>
+</div>
+
+<h3>Select Payment Method</h3>
+
+<form asp-action="ProcessPayment" method="post">
+    <input type="hidden" name="bookingId" value="@Model.BookingId" />
+    
+    <div class="mb-3">
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMethod" id="stripe" value="Stripe" checked>
+            <label class="form-check-label" for="stripe">
+                Credit Card (Stripe)
+            </label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMethod" id="payAtHotel" value="PayAtHotel">
+            <label class="form-check-label" for="payAtHotel">
+                Pay at Hotel
+            </label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMethod" id="cash" value="Cash">
+            <label class="form-check-label" for="cash">
+                Cash Payment
+            </label>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Continue to Payment</button>
+    <a asp-action="MyBookings" class="btn btn-secondary">Cancel</a>
+</form>
+

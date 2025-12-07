@@ -1,0 +1,529 @@
+@{
+    ViewData["Title"] = "Home - Fixyland Luxury Hotel";
+    Layout = "_Layout";
+}
+
+@section Scripts {
+    <script src="~/js/Home.js" asp-append-version="true"></script>
+}
+
+<body class="home-body">
+    <header class="nav-header">
+        <div class="nav-logo"><i class="fas fa-mountain"></i> Fixyland</div>
+        <nav class="navbar">
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Home" asp-action="About">About</a></li>
+                <li><a asp-controller="Rooms" asp-action="Index">Room List</a></li>
+                <li><a asp-controller="Home" asp-action="Services">Services</a></li>
+                <li><a asp-controller="Home" asp-action="Blog">Blog</a></li>
+                <li><a asp-controller="Contact" asp-action="Index">Contact</a></li>
+                <li><a asp-controller="Home" asp-action="Privacy">Privacy & Polices</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-header-actions">
+            <a href="#" class="nav-phone-icon"><i class="fas fa-phone-alt"></i></a>
+            <div class="nav-contact-info">
+                <span>Call Anytime</span>
+                <span>(+1) 987 654 3210</span>
+            </div>
+        </div>
+
+        <a asp-controller="Booking" asp-action="Cart" class="nav-cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+
+        <a asp-controller="Rooms" asp-action="Index" class="nav-book-btn">Book Your Stay</a>
+    </header>
+
+    <main class="home-hero-section" id="home-hero-section">
+        <div class="home-hero-content">
+            <p class="home-subtitle">BEST LUXURY HOTEL & RESORT</p>
+            <h1>Find Your Perfect<br />Place To Stay</h1>
+            <p class="home-description">
+                Enjoying the beach and jungle greenery has never been so easy. In our
+                resort, you'll get our great service, friendly staff and great
+                seaside.
+            </p>
+            <a asp-controller="Contact" asp-action="Index" class="home-contact-btn">
+                Contact Us <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+        <div class="home-slider-dots">
+            <span class="home-dot home-active"></span>
+            <span class="home-dot"></span>
+        </div>
+    </main>
+
+    <hr />
+    <section class="home-activities-section" id="home-activities-section">
+        <div class="home-content-left">
+            <p class="home-subtitle">LUXURY HOTEL</p>
+            <h2>We Provide Outdoor Activities<br />To All Visitors</h2>
+            <p class="home-section-description">
+                There are many variations of passages of Lorem Ipsum available, but
+                the majority have suffered alteration in some form, by injected
+                humour, or randomised words which don't look even.
+            </p>
+
+            <div class="home-service-list">
+                <div class="home-service-item">
+                    <i class="fas fa-water"></i>
+                    <div>
+                        <h4>The Best Swimming Pool</h4>
+                        <p>
+                            It is a long fact that a reader will be distracted by the
+                            readable.
+                        </p>
+                    </div>
+                </div>
+                <div class="home-service-item">
+                    <i class="fas fa-biking"></i>
+                    <div>
+                        <h4>The Best Stationary Bike</h4>
+                        <p>
+                            Women are simply dumped the printing and typesetting industry.
+                        </p>
+                    </div>
+                </div>
+                <div class="home-list-end-note">
+                    <i class="fas fa-check"></i> There are many variations of Lorem
+                    Ipsum globally.
+                </div>
+            </div>
+
+            <a asp-controller="Home" asp-action="Services" class="home-discover-btn">
+                Discover More <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="home-image-right">
+            <div class="home-main-image-placeholder"></div>
+        </div>
+    </section>
+    <hr />
+    <section class="home-secondary-nav-bar">
+        <ul>
+            <li><a href="#">Hotel & Resort</a> <i class="fas fa-asterisk"></i></li>
+            <li><a href="#">Holiday Booking</a> <i class="fas fa-asterisk"></i></li>
+            <li><a href="#">Relax</a> <i class="fas fa-asterisk"></i></li>
+            <li><a href="#">Enjoy</a> <i class="fas fa-asterisk"></i></li>
+        </ul>
+    </section>
+    <hr />
+    <section class="home-amenities-section" id="home-amenities-section">
+        <div class="home-section-header">
+            <p class="home-subtitle">HOTEL SERVICES</p>
+            <h2>Get The Best Fixyland Resort Amenities</h2>
+        </div>
+
+        <div class="home-amenities-grid">
+            <div class="home-amenity-card">
+                <div class="home-card-image-container">
+                    <img
+                        src="https://tse2.mm.bing.net/th/id/OIP.H-A4Wmqn7dJ3IRgG4PeRHgHaE7?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Fitness Center"
+                        class="home-card-image"
+                    />
+                    <div class="home-card-icon-circle">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                </div>
+                <h4>Fitness Center</h4>
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
+                    enim quam, vel.
+                </p>
+            </div>
+
+            <div class="home-amenity-card">
+                <div class="home-card-image-container">
+                    <img
+                        src="https://tse2.mm.bing.net/th/id/OIP.bbxvvM9eaJXumh09JByXXAHaIj?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Jacuzzi"
+                        class="home-card-image"
+                    />
+                    <div class="home-card-icon-circle">
+                        <i class="fas fa-hot-tub"></i>
+                    </div>
+                </div>
+                <h4>Jacuzzi</h4>
+                <p>
+                    Sed non mauris vitae erat consequat auctor eu in elit. Class aptent
+                    taciti sociosqu.
+                </p>
+            </div>
+
+            <div class="home-amenity-card">
+                <div class="home-card-image-container">
+                    <img
+                        src="https://th.bing.com/th/id/R.7d909240c03f7dea40f60e9f87885bcd?rik=3gLnlsNKkGcQkQ&riu=http%3a%2f%2f3c5d127ef2e1e0462f6f-47d09fd9512f897ed6c85a431ce163d3.r75.cf1.rackcdn.com%2fXLGallery%2fle-centre-sheraton-montreal-hotel-pool.jpg&ehk=truutVUzlBQ%2bSvNOdwWV6OlZ57ygSGrr26aw%2fArNYB0%3d&risl=&pid=ImgRaw&r=0"
+                        alt="Swimming Pool"
+                        class="home-card-image"
+                    />
+                    <div class="home-card-icon-circle">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                </div>
+                <h4>Swimming Pool</h4>
+                <p>
+                    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
+                    posuere cubilia Curae.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <hr />
+
+    <section class="home-rooms-section" id="home-rooms-section">
+        <div class="home-section-header-rooms">
+            <p class="home-room-type-subtitle">ROOM TYPES</p>
+            <h2>The Best Luxury Rooms<br />And Suites</h2>
+            <a asp-controller="Rooms" asp-action="Index" class="home-see-all-rooms-btn">
+                See All Rooms <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="home-rooms-grid">
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://www.themarkhotel.com/app/uploads/2015/04/Courtyard-Junior-Suite-Bedroom-2000x1333.jpg"
+                        alt="Junior Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>Junior Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 2 Guests</span>
+                        <span><i class="fas fa-bed"></i> 1 Bed</span>
+                        <span><i class="fas fa-bath"></i> 1 Bath</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://th.bing.com/th/id/R.327f95df78b667c14f8f65e653681915?rik=gXEofZnE2FCxcQ&pid=ImgRaw&r=0"
+                        alt="Family Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>Family Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 3 Guests</span>
+                        <span><i class="fas fa-bed"></i> 2 Beds</span>
+                        <span><i class="fas fa-bath"></i> 1 Bath</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://www.subicbaytravelershotel.com/wp-content/uploads/2020/06/20190603_170950-scaled.jpg"
+                        alt="Single Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>Single Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 1 Guest</span>
+                        <span><i class="fas fa-bed"></i> 1 Bed</span>
+                        <span><i class="fas fa-bath"></i> 1 Bath</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://tse2.mm.bing.net/th/id/OIP.fguG8RI9hUIpKQq40NHP2QHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Deluxe Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>Deluxe Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 2 Guests</span>
+                        <span><i class="fas fa-bed"></i> 1 Bed</span>
+                        <span><i class="fas fa-bath"></i> 2 Baths</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://tse2.mm.bing.net/th/id/OIP.3T2ADYWRNRgNSGzvGKzpogHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Premium Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>Premium Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 2 Guests</span>
+                        <span><i class="fas fa-bed"></i> 1 Bed</span>
+                        <span><i class="fas fa-bath"></i> 2 Baths</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-room-card">
+                <div class="home-room-image-container">
+                    <img
+                        src="https://th.bing.com/th/id/R.508fb2450d4ce992371e08e564b562ef?rik=7XRcmwesw0fdsg&riu=http%3a%2f%2forussey1.com%2fuserfiles%2fthumbs%2f6u7b2128_29_30_tonemapped(1).jpg&ehk=el2QwalDsDHHmnnAYwj%2frGvHjWHqtyMCEc2hj937C2s%3d&risl=&pid=ImgRaw&r=0"
+                        alt="VIP Room"
+                        class="home-room-image"
+                    />
+                </div>
+                <div class="home-room-details">
+                    <h4>VIP Rooms</h4>
+                    <div class="home-room-icons">
+                        <span><i class="fas fa-users"></i> 2 Guests</span>
+                        <span><i class="fas fa-bed"></i> 1 Bed</span>
+                        <span><i class="fas fa-bath"></i> 2 Baths</span>
+                    </div>
+                    <p>
+                        There are many variations of passages of Lorem Ipsum available,
+                        but the majority have suffered alteration.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-contact-footer-rooms">
+            <p>Call Today! (+0) 987 654 3210. Email: info@fixyland.com</p>
+        </div>
+    </section>
+
+    <hr />
+
+    <section class="home-events-activities-section">
+        <div class="home-events-hero">
+            <p class="home-events-subtitle">LOCAL ACTIVITIES & EVENTS</p>
+            <h2>Immerse yourself in a diverse mountain resort life</h2>
+        </div>
+
+        <div class="home-events-cards-grid">
+            <div class="home-event-card">
+                <div class="home-event-image-container">
+                    <img
+                        src="https://th.bing.com/th/id/OIP.AVBkXqAQWUAhRGQyI_jy6AHaEv?o=7&cb=ucfimg2&rm=3&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Spa & Wellness"
+                        class="home-event-image"
+                    />
+                </div>
+                <div class="home-event-details">
+                    <h4>Spa & Wellness</h4>
+                    <p>
+                        Nullam lorem velit, pellentesque non tellus commodo, egestas
+                        laoreet est. Vestibulum sit amet lectus ipsum, eget lacinia arcu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-event-card">
+                <div class="home-event-image-container">
+                    <img
+                        src="https://tse3.mm.bing.net/th/id/OIP.f8bAUhcNLEuyYzycjnE0UwHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Summer Week"
+                        class="home-event-image"
+                    />
+                </div>
+                <div class="home-event-details">
+                    <h4>Summer Week</h4>
+                    <p>
+                        Nullam lorem velit, pellentesque non tellus commodo, egestas
+                        laoreet est. Vestibulum sit amet lectus ipsum, eget lacinia arcu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-event-card">
+                <div class="home-event-image-container">
+                    <img
+                        src="https://www.legendhotel.de/fileadmin/user_upload/_DSC5865.jpg"
+                        alt="5-Star Gastronomic"
+                        class="home-event-image"
+                    />
+                </div>
+                <div class="home-event-details">
+                    <h4>5-Star Gastronomic</h4>
+                    <p>
+                        Nullam lorem velit, pellentesque non tellus commodo, egestas
+                        laoreet est. Vestibulum sit amet lectus ipsum, eget lacinia arcu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-testimonial-section">
+        <div class="home-testimonial-content">
+            <div class="home-content-left-testimonial">
+                <p class="testimonial-subtitle">TESTIMONIAL</p>
+                <h2>Amazing Feedback<br />Say About Services</h2>
+                <p class="home-testimonial-description">
+                    There are many variations of passages of Lorem Ipsum available, but
+                    the majority have suffered alteration in some form, by injected
+                    humour, or randomised words which don't look even.
+                </p>
+            </div>
+
+            <div class="home-testimonials-cards-container">
+                <div class="home-testimonial-card">
+                    <div class="home-customer-info">
+                        <img
+                            src="https://th.bing.com/th/id/R.406c8ec9c474188ea7f8011dd21d0387?rik=AhK7vRmHDkToqQ&pid=ImgRaw&r=0"
+                            alt="Abigail Adam"
+                            class="home-customer-avatar"
+                        />
+                        <i class="fas fa-quote-right home-quote-icon"></i>
+                    </div>
+                    <h4>Abigail Adam</h4>
+                    <span class="home-customer-title">Customer</span>
+                    <p class="home-feedback-text">
+                        "Special treat to dine. It was wow experience food was really
+                        delicious! outstanding dinner made by Motor chef, food experience
+                        was unforgettable."
+                    </p>
+                </div>
+
+                <div class="home-testimonial-card">
+                    <div class="home-customer-info">
+                        <img
+                            src="https://tse2.mm.bing.net/th/id/OIP.qLsf8H8tCpOXDPz_5pxYkAAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="Bella Andrew"
+                            class="home-customer-avatar"
+                        />
+                        <i class="fas fa-quote-right home-quote-icon"></i>
+                    </div>
+                    <h4>Bella Andrew</h4>
+                    <span class="home-customer-title">Customer</span>
+                    <p class="home-feedback-text">
+                        "Special treat to dine. It was wow experience food was really
+                        delicious! outstanding dinner made by Motor chef, food experience
+                        was unforgettable."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-dot-pattern-overlay"></div>
+    </section>
+    <hr />
+
+    <section class="home-news-section" id="home-news-section">
+        <div class="home-news-header">
+            <p class="home-news-subtitle">FIXYLAND HOTEL NEWS</p>
+            <h2>Latest News Update</h2>
+        </div>
+
+        <div class="home-news-cards-grid">
+            <div class="home-news-card">
+                <div class="home-news-image-container">
+                    <img
+                        src="https://tse3.mm.bing.net/th/id/OIP.6RQheMb2ihtG4c0rzQlt9AHaD6?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="How To Book A Resort"
+                        class="home-news-image"
+                    />
+                </div>
+                <div class="home-news-meta">
+                    <span class="home-news-date">
+                        20 <br />
+                        AUG
+                    </span>
+                    <span class="home-news-author"><i class="fas fa-user"></i> Admin</span>
+                    <span class="home-news-category"><i class="fas fa-briefcase"></i> Hotel</span>
+                </div>
+                <div class="home-news-details">
+                    <h4>How To Book A Resort In The Best Price</h4>
+                    <p>
+                        Perspiciatis unde omnis iste natus voluptatem accusantium
+                        doloremque laudantium totam aperiam.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-news-card">
+                <div class="home-news-image-container">
+                    <img
+                        src="https://preview.redd.it/zlzad4xv7w481.png?width=840&format=png&auto=webp&s=cf11fbb93469c0a6002192407ade7bc090714b3a"
+                        alt="Know The Secret"
+                        class="home-news-image"
+                    />
+                </div>
+                <div class="home-news-meta">
+                    <span class="home-news-date">
+                        22 <br />
+                        AUG
+                    </span>
+                    <span class="home-news-author"><i class="fas fa-user"></i> Admin</span>
+                    <span class="home-news-category"><i class="fas fa-briefcase"></i> Hotel</span>
+                </div>
+                <div class="home-news-details">
+                    <h4>Know The Secret Of Fixyland Resort</h4>
+                    <p>
+                        Perspiciatis unde omnis iste natus voluptatem accusantium
+                        doloremque laudantium totam aperiam.
+                    </p>
+                </div>
+            </div>
+
+            <div class="home-news-card">
+                <div class="home-news-image-container">
+                    <img
+                        src="https://th.bing.com/th/id/R.7d909240c03f7dea40f60e9f87885bcd?rik=3gLnlsNKkGcQkQ&riu=http%3a%2f%2f3c5d127ef2e1e0462f6f-47d09fd9512f897ed6c85a431ce163d3.r75.cf1.rackcdn.com%2fXLGallery%2fle-centre-sheraton-montreal-hotel-pool.jpg&ehk=truutVUzlBQ%2bSvNOdwWV6OlZ57ygSGrr26aw%2fArNYB0%3d&risl=&pid=ImgRaw&r=0"
+                        alt="Swimming Benefits"
+                        class="home-news-image"
+                    />
+                </div>
+                <div class="home-news-meta">
+                    <span class="home-news-date">
+                        24 <br />
+                        AUG
+                    </span>
+                    <span class="home-news-author"><i class="fas fa-user"></i> Admin</span>
+                    <span class="home-news-category"><i class="fas fa-briefcase"></i> Hotel</span>
+                </div>
+                <div class="home-news-details">
+                    <h4>Swimming Benefits Is Good For Your Health</h4>
+                    <p>
+                        Perspiciatis unde omnis iste natus voluptatem accusantium
+                        doloremque laudantium totam aperiam.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>

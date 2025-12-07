@@ -1,0 +1,60 @@
+@model IEnumerable<Room>
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<h1>Our Rooms</h1>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <form method="get" asp-action="Index">
+            <div class="row">
+                <div class="col-md-3">
+                    <select name="type" class="form-control" asp-items="@(new SelectList(ViewBag.RoomTypes, "RName", "RName", ViewBag.SelectedType))">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" name="minPrice" class="form-control" placeholder="Min Price" value="@ViewBag.MinPrice" />
+                </div>
+                <div class="col-md-3">
+                    <input type="number" name="maxPrice" class="form-control" placeholder="Max Price" value="@ViewBag.MaxPrice" />
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var room in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">@room.RoomType?.RName</h5>
+                    <p class="card-text">
+                        <strong>Room Number:</strong> @room.RoomNumber<br />
+                        <strong>Floor:</strong> @room.FloorNumber<br />
+                        <strong>Price:</strong> $@room.RoomType?.Price.ToString("F2")/night<br />
+                        <strong>Status:</strong> @(room.IsAvailable ? "Available" : "Occupied")
+                    </p>
+                    @if (room.IsAvailable)
+                    {
+                        <a asp-action="Details" asp-route-id="@room.RoomId" class="btn btn-primary">View Details</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No rooms found matching your criteria.
+    </div>
+}
+
